@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Shop Manager</title>
+
+    <meta name="theme-color" content="#174477">
+    <meta name="description" content="Texmo motor and pumpset stock management, daily sales and calculators">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="./manifest.json">
+</head>
+
+<body>
+
+<div class="app">
+
+    <header>
+        <h1>Smart Shop Manager</h1>
+        <p>Motor Stock, Pumpsets & Daily Sales</p>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab active" onclick="showSection('dashboard', this)">
+            Dashboard
+        </button>
+
+        <button class="tab" onclick="showSection('motors', this)">
+            Motors
+        </button>
+
+        <button class="tab" onclick="showSection('pumpsets', this)">
+            Pumpsets
+        </button>
+
+        <button class="tab" onclick="showSection('sales', this)">
+            Sales
+        </button>
+
+        <button class="tab" onclick="showSection('reports', this)">
+            Reports
+        </button>
+
+        <button class="tab" onclick="showSection('calculators', this)">
+            Calculators
+        </button>
+    </nav>
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard" class="calculator">
+
+        <h2>Shop Dashboard</h2>
+        <p class="subtitle">Your shop inventory overview</p>
+
+        <div class="results">
+
+            <div>
+                <span>Total Motor Models</span>
+                <strong id="totalMotors">0</strong>
+            </div>
+
+            <div>
+                <span>Total Pumpset Models</span>
+                <strong id="totalPumpsets">0</strong>
+            </div>
+
+            <div>
+                <span>Total Available Stock</span>
+                <strong id="totalStock">0</strong>
+            </div>
+
+            <div>
+                <span>Today's Sales</span>
+                <strong id="todaySales">0</strong>
+            </div>
+
+        </div>
+
+        <p id="dashboardMessage" class="subtitle">
+            Add your first product to get started.
+        </p>
+
+    </section>
+
+
+    <!-- MOTOR INVENTORY -->
+
+    <section id="motors" class="calculator hidden">
+
+        <h2>Texmo Motor Inventory</h2>
+        <p class="subtitle">Manage Texmo submersible motors</p>
+
+        <form id="motorForm">
+
+            <label for="motorModel">Motor Model</label>
+            <input type="text" id="motorModel" placeholder="Enter model name" required>
+
+            <label for="motorStages">Stages (1–35)</label>
+            <input type="number" id="motorStages" min="1" max="35" placeholder="Enter stages" required>
+
+            <label for="motorHP">HP Capacity</label>
+            <input type="number" id="motorHP" min="0.1" step="0.1" placeholder="Example: 2 HP" required>
+
+            <label for="motorPhase">Phase</label>
+            <select id="motorPhase" required>
+                <option value="">Select phase</option>
+                <option value="Single Phase">Single Phase</option>
+                <option value="Three Phase">Three Phase</option>
+            </select>
+
+            <label for="motorDepth">Maximum Installation Depth (Feet)</label>
+            <input type="number" id="motorDepth" min="0" step="any" placeholder="Enter depth" required>
+
+            <label for="motorHead">Maximum Delivery Head (Feet)</label>
+            <input type="number" id="motorHead" min="0" step="any" placeholder="Enter delivery head" required>
+
+            <label for="motorQuantity">Opening Stock Quantity</label>
+            <input type="number" id="motorQuantity" min="0" step="1" placeholder="Enter quantity" required>
+
+            <button type="submit" class="calculate-btn">
+                Add Motor
+            </button>
+
+        </form>
+
+        <h3>Motor Stock List</h3>
+
+        <div id="motorList">
+            <p>No motors added yet.</p>
+        </div>
+
+    </section>
+
+
+    <!-- PUMPSET INVENTORY -->
+
+    <section id="pumpsets" class="calculator hidden">
+
+        <h2>Pumpset Inventory</h2>
+        <p class="subtitle">Manage your pumpset stock</p>
+
+        <form id="pumpsetForm">
+
+            <label for="pumpsetModel">Pumpset Model</label>
+            <input type="text" id="pumpsetModel" placeholder="Enter model" required>
+
+            <label for="pumpsetHP">HP Capacity</label>
+            <input type="number" id="pumpsetHP" min="0.1" step="0.1" placeholder="Enter HP" required>
+
+            <label for="pumpsetQuantity">Opening Stock Quantity</label>
+            <input type="number" id="pumpsetQuantity" min="0" step="1" placeholder="Enter quantity" required>
+
+            <button type="submit" class="calculate-btn">
+                Add Pumpset
+            </button>
+
+        </form>
+
+        <h3>Pumpset Stock List</h3>
+
+        <div id="pumpsetList">
+            <p>No pumpsets added yet.</p>
+        </div>
+
+    </section>
+
+
+    <!-- DAILY SALES -->
+
+    <section id="sales" class="calculator hidden">
+
+        <h2>Daily Sales</h2>
+        <p class="subtitle">Record products sold from your shop</p>
+
+        <form id="salesForm">
+
+            <label for="saleCategory">Product Category</label>
+            <select id="saleCategory" required>
+                <option value="">Select category</option>
+                <option value="motor">Texmo Motor</option>
+                <option value="pumpset">Pumpset</option>
+            </select>
+
+            <label for="saleProduct">Product</label>
+            <select id="saleProduct" required>
+                <option value="">Select a category first</option>
+            </select>
+
+            <label for="saleQuantity">Quantity Sold</label>
+            <input type="number" id="saleQuantity" min="1" step="1" placeholder="Enter quantity" required>
+
+            <button type="submit" class="calculate-btn">
+                Record Sale
+            </button>
+
+        </form>
+
+        <h3>Sales History</h3>
+
+        <div id="salesList">
+            <p>No sales recorded yet.</p>
+        </div>
+
+    </section>
+
+
+    <!-- MONTHLY REPORTS -->
+
+    <section id="reports" class="calculator hidden">
+
+        <h2>Monthly Reports</h2>
+        <p class="subtitle">View your inventory and sales summaries</p>
+
+        <label for="reportMonth">Select Month</label>
+        <input type="month" id="reportMonth">
+
+        <div class="results">
+
+            <div>
+                <span>Products Sold</span>
+                <strong id="monthlySold">0</strong>
+            </div>
+
+            <div>
+                <span>Sales Transactions</span>
+                <strong id="monthlyTransactions">0</strong>
+            </div>
+
+        </div>
+
+        <button id="exportSales" class="calculate-btn" type="button">
+            Export Sales to Excel
+        </button>
+
+    </section>
+
+
+    <!-- EXISTING CALCULATORS -->
+
+    <section id="calculators" class="calculator hidden">
+
+        <h2>Smart Calculators</h2>
+
+        <nav class="tabs">
+
+            <button class="tab active" onclick="showCalculator('gst')">
+                Reverse GST
+            </button>
+
+            <button class="tab" onclick="showCalculator('feet')">
+                Feet to Metres
+            </button>
+
+        </nav>
+
+        <section id="gstCalculator" class="calculator">
+
+            <h3>Reverse GST Calculator</h3>
+            <p class="subtitle">Find GST already included in price</p>
+
+            <label for="sellingPrice">Selling Price (Including GST)</label>
+            <input type="number" id="sellingPrice" placeholder="Enter selling price" min="0" step="any">
+
+            <label for="gstRate">GST Rate</label>
+            <select id="gstRate">
+                <option value="5">5%</option>
+                <option value="12">12%</option>
+                <option value="18" selected>18%</option>
+                <option value="28">28%</option>
+            </select>
+
+            <button class="calculate-btn" onclick="calculateGST()">
+                Calculate GST
+            </button>
+
+            <div class="results">
+                <div>
+                    <span>Price Without GST</span>
+                    <strong id="originalPrice">₹0.00</strong>
+                </div>
+
+                <div>
+                    <span>GST Amount</span>
+                    <strong id="gstAmount">₹0.00</strong>
+                </div>
+
+                <div>
+                    <span>Final Selling Price</span>
+                    <strong id="finalPrice">₹0.00</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <section id="feetCalculator" class="calculator hidden">
+
+            <h3>Feet to Metres</h3>
+            <p class="subtitle">Convert feet into metres easily</p>
+
+            <label for="feet">Enter Measurement (Feet)</label>
+            <input type="number" id="feet" placeholder="Enter feet" min="0" step="any">
+
+            <button class="calculate-btn" onclick="convertFeet()">
+                Convert to Metres
+            </button>
+
+            <div class="results">
+                <div>
+                    <span>Measurement in Feet</span>
+                    <strong id="feetValue">0 ft</strong>
+                </div>
+
+                <div>
+                    <span>Measurement in Metres</span>
+                    <strong id="metresValue">0.0000 m</strong>
+                </div>
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <footer>
+        Smart Shop Manager
+    </footer>
+
+</div>
+
+
+<script src="script.js"></script>
+<script type="module" src="firebase.js"></script>
+
+<script>
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js")
+                .then(() => console.log("Offline support enabled"))
+                .catch(error => console.log(error));
+        });
+    }
+</script>
+
+</body>
+</html>
