@@ -4,346 +4,421 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Smart Shop Manager</title>
-
-    <meta name="theme-color" content="#174477">
-    <meta name="description" content="Texmo motor and pumpset stock management, daily sales and calculators">
-
+    <title>Nisarga Enterprises | Smart Shop Manager</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="manifest" href="./manifest.json">
 </head>
-
 <body>
 
-<div class="app">
+    <div class="app-container">
 
-    <header>
-        <h1>Smart Shop Manager</h1>
-        <p>Motor Stock, Pumpsets & Daily Sales</p>
-    </header>
-
-    <nav class="tabs">
-        <button class="tab active" onclick="showSection('dashboard', this)">
-            Dashboard
-        </button>
-
-        <button class="tab" onclick="showSection('motors', this)">
-            Motors
-        </button>
-
-        <button class="tab" onclick="showSection('pumpsets', this)">
-            Pumpsets
-        </button>
-
-        <button class="tab" onclick="showSection('sales', this)">
-            Sales
-        </button>
-
-        <button class="tab" onclick="showSection('reports', this)">
-            Reports
-        </button>
-
-        <button class="tab" onclick="showSection('calculators', this)">
-            Calculators
-        </button>
-    </nav>
-
-    <!-- DASHBOARD -->
-
-    <section id="dashboard" class="calculator">
-
-        <h2>Shop Dashboard</h2>
-        <p class="subtitle">Your shop inventory overview</p>
-
-        <div class="results">
-
-            <div>
-                <span>Total Motor Models</span>
-                <strong id="totalMotors">0</strong>
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">N</div>
+                <div>
+                    <h2>NISARGA</h2>
+                    <p>ENTERPRISES</p>
+                </div>
             </div>
 
-            <div>
-                <span>Total Pumpset Models</span>
-                <strong id="totalPumpsets">0</strong>
+            <nav class="navigation">
+                <a href="#" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="#" class="nav-link">
+                    <span>▣</span> Motor-Pump Sets
+                </a>
+                <a href="#" class="nav-link">
+                    <span>▤</span> Sales History
+                </a>
+                <a href="#" class="nav-link">
+                    <span>▥</span> Reports
+                </a>
+                <a href="#" class="nav-link">
+                    <span>▧</span> Calculators
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Smart Shop Manager</p>
+                <small>Version 1.0</small>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            
+
+            <header class="topbar">
+    <div>
+        <h1>Dashboard</h1>
+        <p>Welcome to Nisarga Enterprises</p>
+    </div>
+
+    <div class="topbar-right">
+        <div class="datetime">
+            <div id="current-date">Loading date...</div>
+            <div id="current-time">Loading time...</div>
+        </div>
+        <div class="profile">NE</div>
+    </div>
+</header>
+
+            <section class="welcome-banner">
+                <div>
+                    <p>SHOP OVERVIEW</p>
+                    <h2>Manage your shop with ease.</h2>
+                    <span>Your business at a glance.</span>
+                </div>
+                <div class="banner-icon">🌱</div>
+            </section>
+
+            <!-- Summary Cards -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon green">▣</div>
+                    <p>Total Motors</p>
+                    <h2>--</h2>
+                    <small>Motor catalogue</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">₹</div>
+                    <p>Today's Sales</p>
+                    <h2>--</h2>
+                    <small>Daily sales amount</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">✓</div>
+                    <p>Available Stock</p>
+                    <h2>--</h2>
+                    <small>Motors available</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">!</div>
+                    <p>Sold Out</p>
+                    <h2>--</h2>
+                    <small>Out of stock</small>
+                </div>
+
+            </section>
+
+
+<!-- Recent Activity -->
+<section class="recent-section">
+
+    <div class="section-heading">
+        <h2>Recent Sales Activity</h2>
+        <p>Keep track of your latest shop sales</p>
+    </div>
+
+    <div class="recent-table">
+
+        <div class="table-header">
+            <span>Product</span>
+            <span>Sale Date</span>
+            <span>Quantity</span>
+            <span>Status</span>
+        </div>
+
+        <div class="table-row">
+            <span class="product-name">Texmo Motor</span>
+            <span>Sample Record</span>
+            <span>1</span>
+            <span class="status sold">Sold</span>
+        </div>
+
+        <div class="table-row">
+            <span class="product-name">Texmo Pumpset</span>
+            <span>Sample Record</span>
+            <span>1</span>
+            <span class="status sold">Sold</span>
+        </div>
+
+        <div class="table-row">
+            <span class="product-name">Texmo Motor</span>
+            <span>Sample Record</span>
+            <span>1</span>
+            <span class="status sold">Sold</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- Add New Stock Section -->
+<section class="stock-entry-section">
+
+    <div class="section-heading">
+        <h2>Add New Motor-Pump Set</h2>
+        <p>Register a complete motor and pump set</p>
+    </div>
+
+    <form class="stock-form" id="stock-form">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Serial Number</label>
+                <input type="text" id="serial-number" placeholder="Enter serial number" required>
             </div>
 
-            <div>
-                <span>Total Available Stock</span>
-                <strong id="totalStock">0</strong>
+            <div class="form-group">
+                <label>Motor HP</label>
+                <input type="number" id="motor-hp" placeholder="Example: 7.5" step="0.5" required>
             </div>
 
-            <div>
-                <span>Today's Sales</span>
-                <strong id="todaySales">0</strong>
+            <div class="form-group">
+                <label>Pump Stages</label>
+                <input type="number" id="pump-stages" placeholder="Example: 15" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phase</label>
+                <select id="phase" required>
+                    <option value="">Select phase</option>
+                    <option>Single Phase</option>
+                    <option>Three Phase</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Maximum Installation Depth</label>
+                <input type="text" id="installation-depth" placeholder="Enter depth">
+            </div>
+
+            <div class="form-group">
+                <label>Maximum Delivery Head</label>
+                <input type="text" id="delivery-head" placeholder="Enter delivery head">
             </div>
 
         </div>
 
-        <p id="dashboardMessage" class="subtitle">
-            Add your first product to get started.
-        </p>
-
-    </section>
-
-
-    <!-- MOTOR INVENTORY -->
-
-    <section id="motors" class="calculator hidden">
-
-        <h2>Texmo Motor Inventory</h2>
-        <p class="subtitle">Manage Texmo submersible motors</p>
-
-        <form id="motorForm">
-
-            <label for="motorModel">Motor Model</label>
-            <input type="text" id="motorModel" placeholder="Enter model name" required>
-
-            <label for="motorStages">Stages (1–35)</label>
-            <input type="number" id="motorStages" min="1" max="35" placeholder="Enter stages" required>
-
-            <label for="motorHP">HP Capacity</label>
-            <input type="number" id="motorHP" min="0.1" step="0.1" placeholder="Example: 2 HP" required>
-
-            <label for="motorPhase">Phase</label>
-            <select id="motorPhase" required>
-                <option value="">Select phase</option>
-                <option value="Single Phase">Single Phase</option>
-                <option value="Three Phase">Three Phase</option>
-            </select>
-
-            <label for="motorDepth">Maximum Installation Depth (Feet)</label>
-            <input type="number" id="motorDepth" min="0" step="any" placeholder="Enter depth" required>
-
-            <label for="motorHead">Maximum Delivery Head (Feet)</label>
-            <input type="number" id="motorHead" min="0" step="any" placeholder="Enter delivery head" required>
-
-            <label for="motorQuantity">Opening Stock Quantity</label>
-            <input type="number" id="motorQuantity" min="0" step="1" placeholder="Enter quantity" required>
-
-            <button type="submit" class="calculate-btn">
-                Add Motor
-            </button>
-
-        </form>
-
-        <h3>Motor Stock List</h3>
-
-        <div id="motorList">
-            <p>No motors added yet.</p>
-        </div>
-
-    </section>
-
-
-    <!-- PUMPSET INVENTORY -->
-
-    <section id="pumpsets" class="calculator hidden">
-
-        <h2>Pumpset Inventory</h2>
-        <p class="subtitle">Manage your pumpset stock</p>
-
-        <form id="pumpsetForm">
-
-            <label for="pumpsetModel">Pumpset Model</label>
-            <input type="text" id="pumpsetModel" placeholder="Enter model" required>
-
-            <label for="pumpsetHP">HP Capacity</label>
-            <input type="number" id="pumpsetHP" min="0.1" step="0.1" placeholder="Enter HP" required>
-
-            <label for="pumpsetQuantity">Opening Stock Quantity</label>
-            <input type="number" id="pumpsetQuantity" min="0" step="1" placeholder="Enter quantity" required>
-
-            <button type="submit" class="calculate-btn">
-                Add Pumpset
-            </button>
-
-        </form>
-
-        <h3>Pumpset Stock List</h3>
-
-        <div id="pumpsetList">
-            <p>No pumpsets added yet.</p>
-        </div>
-
-    </section>
-
-
-    <!-- DAILY SALES -->
-
-    <section id="sales" class="calculator hidden">
-
-        <h2>Daily Sales</h2>
-        <p class="subtitle">Record products sold from your shop</p>
-
-        <form id="salesForm">
-
-            <label for="saleCategory">Product Category</label>
-            <select id="saleCategory" required>
-                <option value="">Select category</option>
-                <option value="motor">Texmo Motor</option>
-                <option value="pumpset">Pumpset</option>
-            </select>
-
-            <label for="saleProduct">Product</label>
-            <select id="saleProduct" required>
-                <option value="">Select a category first</option>
-            </select>
-
-            <label for="saleQuantity">Quantity Sold</label>
-            <input type="number" id="saleQuantity" min="1" step="1" placeholder="Enter quantity" required>
-
-            <button type="submit" class="calculate-btn">
-                Record Sale
-            </button>
-
-        </form>
-
-        <h3>Sales History</h3>
-
-        <div id="salesList">
-            <p>No sales recorded yet.</p>
-        </div>
-
-    </section>
-
-
-    <!-- MONTHLY REPORTS -->
-
-    <section id="reports" class="calculator hidden">
-
-        <h2>Monthly Reports</h2>
-        <p class="subtitle">View your inventory and sales summaries</p>
-
-        <label for="reportMonth">Select Month</label>
-        <input type="month" id="reportMonth">
-
-        <div class="results">
-
-            <div>
-                <span>Products Sold</span>
-                <strong id="monthlySold">0</strong>
-            </div>
-
-            <div>
-                <span>Sales Transactions</span>
-                <strong id="monthlyTransactions">0</strong>
-            </div>
-
-        </div>
-
-        <button id="exportSales" class="calculate-btn" type="button">
-            Export Sales to Excel
+        <button type="submit" class="add-stock-btn">
+            + Add Stock
         </button>
 
-    </section>
+    </form>
+
+</section>
 
 
-    <!-- EXISTING CALCULATORS -->
 
-    <section id="calculators" class="calculator hidden">
+<!-- Motor-Pump Stock List -->
+<section class="stock-list-section">
 
-        <h2>Smart Calculators</h2>
+    <div class="section-heading">
+        <h2>Motor-Pump Sets Stock</h2>
+        <p>Oldest stock appears first (FIFO)</p>
+    </div>
 
-        <nav class="tabs">
+    <div class="stock-list-card">
 
-            <button class="tab active" onclick="showCalculator('gst')">
-                Reverse GST
-            </button>
+        <div class="stock-list-header">
+            <h3>Available Stock</h3>
+            <span id="stock-count">0 Sets</span>
+        </div>
 
-            <button class="tab" onclick="showCalculator('feet')">
-                Feet to Metres
-            </button>
+        <div id="stock-list">
 
-        </nav>
-
-        <section id="gstCalculator" class="calculator">
-
-            <h3>Reverse GST Calculator</h3>
-            <p class="subtitle">Find GST already included in price</p>
-
-            <label for="sellingPrice">Selling Price (Including GST)</label>
-            <input type="number" id="sellingPrice" placeholder="Enter selling price" min="0" step="any">
-
-            <label for="gstRate">GST Rate</label>
-            <select id="gstRate">
-                <option value="5">5%</option>
-                <option value="12">12%</option>
-                <option value="18" selected>18%</option>
-                <option value="28">28%</option>
-            </select>
-
-            <button class="calculate-btn" onclick="calculateGST()">
-                Calculate GST
-            </button>
-
-            <div class="results">
-                <div>
-                    <span>Price Without GST</span>
-                    <strong id="originalPrice">₹0.00</strong>
-                </div>
-
-                <div>
-                    <span>GST Amount</span>
-                    <strong id="gstAmount">₹0.00</strong>
-                </div>
-
-                <div>
-                    <span>Final Selling Price</span>
-                    <strong id="finalPrice">₹0.00</strong>
-                </div>
+            <div class="empty-stock">
+                No stock added yet.
             </div>
 
-        </section>
+        </div>
 
-        <section id="feetCalculator" class="calculator hidden">
+    </div>
 
-            <h3>Feet to Metres</h3>
-            <p class="subtitle">Convert feet into metres easily</p>
+</section>
 
-            <label for="feet">Enter Measurement (Feet)</label>
-            <input type="number" id="feet" placeholder="Enter feet" min="0" step="any">
 
-            <button class="calculate-btn" onclick="convertFeet()">
-                Convert to Metres
-            </button>
 
-            <div class="results">
-                <div>
-                    <span>Measurement in Feet</span>
-                    <strong id="feetValue">0 ft</strong>
+
+            <!-- Management Section -->
+            <section class="management-section">
+                <div class="section-heading">
+                    <h2>Shop Management</h2>
+                    <p>Quick access to your shop activities</p>
                 </div>
 
-                <div>
-                    <span>Measurement in Metres</span>
-                    <strong id="metresValue">0.0000 m</strong>
+                <div class="management-grid">
+
+                    <div class="management-card">
+                        <div class="management-icon">📦</div>
+                        <h3>Motor Stock</h3>
+                        <p>Manage motor inventory and availability.</p>
+                        <span>Explore →</span>
+                    </div>
+
+                    <div class="management-card">
+                        <div class="management-icon">🧾</div>
+                        <h3>Sales History</h3>
+                        <p>View and manage daily sales records.</p>
+                        <span>Explore →</span>
+                    </div>
+
+                    <div class="management-card">
+                        <div class="management-icon">📊</div>
+                        <h3>Reports</h3>
+                        <p>Check your shop's business performance.</p>
+                        <span>Explore →</span>
+                    </div>
+
+                    <div class="management-card">
+                        <div class="management-icon">🧮</div>
+                        <h3>Calculators</h3>
+                        <p>Access useful shop calculation tools.</p>
+                        <span>Explore →</span>
+                    </div>
+
                 </div>
-            </div>
+            </section>
 
-        </section>
+            <footer>
+                © 2026 Nisarga Enterprises. All rights reserved.
+            </footer>
 
-    </section>
-
-
-    <footer>
-        Smart Shop Manager
-    </footer>
-
-</div>
-
-
-<script src="script.js"></script>
-<script type="module" src="firebase.js"></script>
+        </main>
+    </div>
 
 <script>
-    if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-            navigator.serviceWorker.register("./sw.js")
-                .then(() => console.log("Offline support enabled"))
-                .catch(error => console.log(error));
+    function updateDateTime() {
+        const now = new Date();
+
+        document.getElementById("current-date").textContent =
+            now.toLocaleDateString("en-IN", {
+                weekday: "long",
+                day: "2-digit",
+                month: "long",
+                year: "numeric"
+            });
+
+        document.getElementById("current-time").textContent =
+            now.toLocaleTimeString("en-IN", {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            });
+    }
+
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+</script>
+
+
+
+
+<script>
+    // Load saved stock from browser storage
+    let motorPumpStock = JSON.parse(
+        localStorage.getItem("nisargaStock") || "[]"
+    );
+
+    const stockForm = document.getElementById("stock-form");
+    const stockList = document.getElementById("stock-list");
+    const stockCount = document.getElementById("stock-count");
+
+    // Display stock with oldest entry first
+    function displayStock() {
+        stockList.innerHTML = "";
+
+        const availableStock = motorPumpStock
+            .filter(item => item.status === "Available")
+            .sort((a, b) => a.addedAt - b.addedAt);
+
+        stockCount.textContent = availableStock.length + " Sets";
+
+        if (availableStock.length === 0) {
+            stockList.innerHTML =
+                '<div class="empty-stock">No stock added yet.</div>';
+            return;
+        }
+
+        availableStock.forEach(item => {
+            const stockItem = document.createElement("div");
+            stockItem.className = "stock-item";
+
+            const details = document.createElement("div");
+
+            const heading = document.createElement("h4");
+            heading.textContent = item.serial;
+
+            const hp = document.createElement("p");
+            hp.textContent = "Motor: " + item.hp + " HP";
+
+            const stages = document.createElement("p");
+            stages.textContent = "Pump: " + item.stages + " stages";
+
+            const phase = document.createElement("p");
+            phase.textContent = "Phase: " + item.phase;
+
+            details.append(heading, hp, stages, phase);
+
+            const status = document.createElement("span");
+            status.className = "stock-available";
+            status.textContent = "Available";
+
+            stockItem.append(details, status);
+            stockList.appendChild(stockItem);
         });
     }
+
+    // Save a new complete motor-pump set
+    stockForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const serial = document.getElementById("serial-number")
+            .value.trim().toUpperCase();
+
+        const hp = document.getElementById("motor-hp").value;
+        const stages = document.getElementById("pump-stages").value;
+        const phase = document.getElementById("phase").value;
+
+        const depth = document.getElementById("installation-depth").value.trim();
+        const head = document.getElementById("delivery-head").value.trim();
+
+        if (motorPumpStock.some(item =>
+            item.serial.toLowerCase() === serial.toLowerCase()
+        )) {
+            alert("This serial number is already registered!");
+            return;
+        }
+
+        const newSet = {
+            serial: serial,
+            hp: hp,
+            stages: stages,
+            phase: phase,
+            depth: depth,
+            head: head,
+            status: "Available",
+            addedAt: Date.now()
+        };
+
+        motorPumpStock.push(newSet);
+
+        localStorage.setItem(
+            "nisargaStock",
+            JSON.stringify(motorPumpStock)
+        );
+
+        displayStock();
+        stockForm.reset();
+
+        alert("Motor-pump set added successfully!");
+    });
+
+    // Display saved stock when the page opens
+    displayStock();
 </script>
+
 
 </body>
 </html>
