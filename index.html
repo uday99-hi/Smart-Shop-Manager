@@ -9,7 +9,49 @@
 </head>
 <body>
 
-    <div class="app-container">
+
+<div id="login-screen" class="login-screen">
+    <div class="login-card">
+        <div class="brand-icon">N</div>
+        <h2>NISARGA ENTERPRISES</h2>
+        <p>Smart Shop Manager</p>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    id="login-email"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="login-password"
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <p>
+    <a href="#" id="forgot-password">Forgot Password?</a>
+</p>
+
+            <p id="login-error"></p>
+
+            <button type="submit" class="add-stock-btn">
+                Sign In
+            </button>
+        </form>
+    </div>
+</div>
+
+
+    <div class="app-container" id="app-container" style="display: none;">
 
         <!-- Sidebar -->
         <aside class="sidebar">
@@ -388,129 +430,188 @@
 
 
 
-<script>
-    // Load saved stock from browser storage
-    let motorPumpStock = JSON.parse(
-        localStorage.getItem("nisargaStock") || "[]"
-    );
 
-    const stockForm = document.getElementById("stock-form");
+<script type="module">
+    import { db } from "./firebase.js";
+
+    import {
+        collection,
+        getDocs
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
     const stockList = document.getElementById("stock-list");
     const stockCount = document.getElementById("stock-count");
-
-    // Display stock with oldest entry first
-   
-function displayStock() {
-    stockList.innerHTML = "";
-
     const searchInput = document.getElementById("stock-search");
-    const searchText = searchInput.value.trim().toLowerCase();
 
-    // Show only matching available sets
-    const availableStock = motorPumpStock
-        .filter(item => item.status === "Available")
-        .sort((a, b) => a.addedAt - b.addedAt);
+    let motorPumpStock = [];
 
-    const filteredStock = availableStock.filter(item => {
-        return (
-            item.serial.toLowerCase().includes(searchText) ||
-            item.hp.toString().toLowerCase().includes(searchText) ||
-            item.stages.toString().toLowerCase().includes(searchText) ||
-            item.phase.toLowerCase().includes(searchText)
-        );
+    async function loadStock() {
+        try {
+            const stockSnapshot = await getDocs(
+                collection(db, "available_stock")
+            );
+
+           motorPumpStock = stockSnapshot.docs.map(doc => {
+    const data = doc.data();
+    const cleanedData = {};
+
+    Object.keys(data).forEach(key => {
+        cleanedData[key.trim()] = data[key];
     });
 
-    stockCount.textContent = filteredStock.length + " Sets";
+    return {
+        id: doc.id,
+        ...cleanedData
+    };
+});
 
-    if (filteredStock.length === 0) {
-        stockList.innerHTML = searchText
-            ? '<div class="empty-stock">No matching available sets found.</div>'
-            : '<div class="empty-stock">No stock added yet.</div>';
-        return;
+console.log("Firestore documents found:", stockSnapshot.size);
+console.log("Stock records:", motorPumpStock);
+
+displayStock();
+
+        } catch (error) {
+            console.error("Error loading stock:", error);
+            stockList.textContent = "Unable to load stock. Please try again.";
+        }
     }
 
-    filteredStock.forEach(item => {
-        const stockItem = document.createElement("div");
-        stockItem.className = "stock-item";
+    function displayStock() {
+        stockList.innerHTML = "";
 
-        const details = document.createElement("div");
+        const searchText = searchInput.value.trim().toLowerCase();
 
-        const heading = document.createElement("h4");
-        heading.textContent = item.serial;
+        const availableStock = motorPumpStock.filter(item => {
+    const statusKey = Object.keys(item).find(
+        key => key.trim() === "status"
+    );
 
-        const hp = document.createElement("p");
-        hp.textContent = "Motor: " + item.hp + " HP";
+    return statusKey &&
+        String(item[statusKey]).trim() === "Available";
+});
 
-        const stages = document.createElement("p");
-        stages.textContent = "Pump: " + item.stages + " stages";
+        const filteredStock = availableStock.filter(item => {
+            return (
+                (item.serialNumber || "").toLowerCase().includes(searchText) ||
+                (item.productName || "").toLowerCase().includes(searchText) ||
+                String(item.hp || "").includes(searchText) ||
+                String(item.stages || "").includes(searchText) ||
+                (item.phase || "").toLowerCase().includes(searchText)
+            );
+        });
 
-        const phase = document.createElement("p");
-        phase.textContent = "Phase: " + item.phase;
+        stockCount.textContent = filteredStock.length + " Sets";
 
-        details.append(heading, hp, stages, phase);
-
-        const status = document.createElement("span");
-        status.className = "stock-available";
-        status.textContent = "Available";
-
-        stockItem.append(details, status);
-        stockList.appendChild(stockItem);
-    });
-}
-
-// Search automatically while typing
-document.getElementById("stock-search")
-    .addEventListener("input", displayStock);
-
-
-    // Save a new complete motor-pump set
-    stockForm.addEventListener("submit", function(event) {
-        event.preventDefault();
-
-        const serial = document.getElementById("serial-number")
-            .value.trim().toUpperCase();
-
-        const hp = document.getElementById("motor-hp").value;
-        const stages = document.getElementById("pump-stages").value;
-        const phase = document.getElementById("phase").value;
-
-        const depth = document.getElementById("installation-depth").value.trim();
-        const head = document.getElementById("delivery-head").value.trim();
-
-        if (motorPumpStock.some(item =>
-            item.serial.toLowerCase() === serial.toLowerCase()
-        )) {
-            alert("This serial number is already registered!");
+        if (filteredStock.length === 0) {
+            stockList.textContent = searchText
+                ? "No matching available sets found."
+                : "No stock added yet.";
             return;
         }
 
-        const newSet = {
-            serial: serial,
-            hp: hp,
-            stages: stages,
-            phase: phase,
-            depth: depth,
-            head: head,
-            status: "Available",
-            addedAt: Date.now()
-        };
+        filteredStock.forEach(item => {
+            const stockItem = document.createElement("div");
+            stockItem.className = "stock-item";
 
-        motorPumpStock.push(newSet);
+            const details = document.createElement("div");
 
-        localStorage.setItem(
-            "nisargaStock",
-            JSON.stringify(motorPumpStock)
-        );
+            const heading = document.createElement("h4");
+            heading.textContent = item.serialNumber || "No serial number";
 
-        displayStock();
-        stockForm.reset();
+            const product = document.createElement("p");
+            product.textContent = item.productName || "Motor-Pump Set";
 
-        alert("Motor-pump set added successfully!");
-    });
+            const hp = document.createElement("p");
+            hp.textContent = "Motor: " + (item.hp ?? "-") + " HP";
 
-    // Display saved stock when the page opens
-    displayStock();
+            const stages = document.createElement("p");
+            stages.textContent = "Pump: " + (item.stages ?? "-") + " stages";
+
+            const phase = document.createElement("p");
+            phase.textContent = "Phase: " + (item.phase || "-");
+
+            const quantity = document.createElement("p");
+            quantity.textContent = "Quantity: " + (item.quantity ?? 0);
+
+            details.append(heading, product, hp, stages, phase, quantity);
+
+            const status = document.createElement("span");
+            status.className = "stock-available";
+            status.textContent = "Available";
+
+            stockItem.append(details, status);
+            stockList.appendChild(stockItem);
+        });
+    }
+
+    searchInput.addEventListener("input", displayStock);
+
+    loadStock();
 </script>
 
+
+
+<script type="module">
+    import {
+    loginUser,
+    resetPassword,
+    checkLogin
+} from "./firebase.js";
+
+    const loginScreen = document.getElementById("login-screen");
+    const loginForm = document.getElementById("login-form");
+    const loginError = document.getElementById("login-error");
+    const forgotPassword = document.getElementById("forgot-password");
+
+forgotPassword.addEventListener("click", async function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("login-email").value.trim();
+
+    if (!email) {
+        loginError.textContent = "Enter your email address first.";
+        return;
+    }
+
+    try {
+        await resetPassword(email);
+        loginError.textContent = "Password reset email sent. Check your inbox.";
+    } catch (error) {
+        console.error(error);
+        loginError.textContent = error.message;
+    }
+});
+    const appContainer = document.getElementById("app-container");
+
+    // Handle login form
+    loginForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
+
+        loginError.textContent = "Signing in...";
+
+        try {
+            await loginUser(email, password);
+            loginError.textContent = "";
+        } catch (error) {
+            console.error(error);
+            loginError.textContent = "Login failed. Check your email and password.";
+        }
+    });
+
+    // Check whether the user is signed in
+    checkLogin(function(user) {
+        if (user) {
+            loginScreen.style.display = "none";
+            appContainer.style.display = "flex";
+            console.log("Owner signed in:", user.email);
+        } else {
+            loginScreen.style.display = "flex";
+            appContainer.style.display = "none";
+        }
+    });
+</script>
 </body>
 </html>
