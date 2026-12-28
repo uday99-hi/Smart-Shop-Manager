@@ -210,6 +210,71 @@
 
 
 
+<!-- Record Sale Section -->
+<section class="record-sale-section">
+
+    <div class="section-heading">
+        <h2>Record a Sale</h2>
+        <p>Record a complete motor-pump set sale</p>
+    </div>
+
+    <form class="sale-form" id="sale-form">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Select Available Set</label>
+                <select id="sale-serial" required>
+                    <option value="">Select serial number</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Customer Name</label>
+                <input
+                    type="text"
+                    id="customer-name"
+                    placeholder="Enter customer name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Mobile Number</label>
+                <input
+                    type="tel"
+                    id="customer-mobile"
+                    placeholder="Enter 10-digit mobile number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Selling Price (₹)</label>
+                <input
+                    type="number"
+                    id="selling-price"
+                    placeholder="Enter selling price"
+                    min="1"
+                    step="0.01"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <button type="submit" class="add-stock-btn">
+            Confirm Sale
+        </button>
+
+    </form>
+
+</section>
+
+
+
 <!-- Motor-Pump Stock List -->
 <section class="stock-list-section">
 
@@ -224,6 +289,14 @@
             <h3>Available Stock</h3>
             <span id="stock-count">0 Sets</span>
         </div>
+
+        <div class="stock-search">
+    <input
+        type="text"
+        id="stock-search"
+        placeholder="Search by HP, stages, phase or serial number..."
+    >
+</div>
 
         <div id="stock-list">
 
@@ -326,49 +399,69 @@
     const stockCount = document.getElementById("stock-count");
 
     // Display stock with oldest entry first
-    function displayStock() {
-        stockList.innerHTML = "";
+   
+function displayStock() {
+    stockList.innerHTML = "";
 
-        const availableStock = motorPumpStock
-            .filter(item => item.status === "Available")
-            .sort((a, b) => a.addedAt - b.addedAt);
+    const searchInput = document.getElementById("stock-search");
+    const searchText = searchInput.value.trim().toLowerCase();
 
-        stockCount.textContent = availableStock.length + " Sets";
+    // Show only matching available sets
+    const availableStock = motorPumpStock
+        .filter(item => item.status === "Available")
+        .sort((a, b) => a.addedAt - b.addedAt);
 
-        if (availableStock.length === 0) {
-            stockList.innerHTML =
-                '<div class="empty-stock">No stock added yet.</div>';
-            return;
-        }
+    const filteredStock = availableStock.filter(item => {
+        return (
+            item.serial.toLowerCase().includes(searchText) ||
+            item.hp.toString().toLowerCase().includes(searchText) ||
+            item.stages.toString().toLowerCase().includes(searchText) ||
+            item.phase.toLowerCase().includes(searchText)
+        );
+    });
 
-        availableStock.forEach(item => {
-            const stockItem = document.createElement("div");
-            stockItem.className = "stock-item";
+    stockCount.textContent = filteredStock.length + " Sets";
 
-            const details = document.createElement("div");
-
-            const heading = document.createElement("h4");
-            heading.textContent = item.serial;
-
-            const hp = document.createElement("p");
-            hp.textContent = "Motor: " + item.hp + " HP";
-
-            const stages = document.createElement("p");
-            stages.textContent = "Pump: " + item.stages + " stages";
-
-            const phase = document.createElement("p");
-            phase.textContent = "Phase: " + item.phase;
-
-            details.append(heading, hp, stages, phase);
-
-            const status = document.createElement("span");
-            status.className = "stock-available";
-            status.textContent = "Available";
-
-            stockItem.append(details, status);
-            stockList.appendChild(stockItem);
-        });
+    if (filteredStock.length === 0) {
+        stockList.innerHTML = searchText
+            ? '<div class="empty-stock">No matching available sets found.</div>'
+            : '<div class="empty-stock">No stock added yet.</div>';
+        return;
     }
+
+    filteredStock.forEach(item => {
+        const stockItem = document.createElement("div");
+        stockItem.className = "stock-item";
+
+        const details = document.createElement("div");
+
+        const heading = document.createElement("h4");
+        heading.textContent = item.serial;
+
+        const hp = document.createElement("p");
+        hp.textContent = "Motor: " + item.hp + " HP";
+
+        const stages = document.createElement("p");
+        stages.textContent = "Pump: " + item.stages + " stages";
+
+        const phase = document.createElement("p");
+        phase.textContent = "Phase: " + item.phase;
+
+        details.append(heading, hp, stages, phase);
+
+        const status = document.createElement("span");
+        status.className = "stock-available";
+        status.textContent = "Available";
+
+        stockItem.append(details, status);
+        stockList.appendChild(stockItem);
+    });
+}
+
+// Search automatically while typing
+document.getElementById("stock-search")
+    .addEventListener("input", displayStock);
+
 
     // Save a new complete motor-pump set
     stockForm.addEventListener("submit", function(event) {
