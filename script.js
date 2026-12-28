@@ -85,3 +85,60 @@ function convertFeet() {
         metres.toFixed(4) + " m";
 
 }
+
+
+
+/* Stock Search Bar */
+
+.stock-search {
+    padding: 15px 20px;
+    background: white;
+    border-bottom: 1px solid #EDF0ED;
+}
+
+.stock-search input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #DCE5DE;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #26352C;
+    outline: none;
+    background: #FAFCFA;
+}
+
+.stock-search input:focus {
+    border-color: #176B43;
+    background: white;
+}
+
+.stock-search input::placeholder {
+    color: #929D95;
+}
+
+@media (max-width: 600px) {
+    .stock-search {
+        padding: 12px;
+    }
+}
+
+
+
+/* Record Sale Form */
+
+.record-sale-section {
+    margin-bottom: 35px;
+}
+
+.sale-form {
+    background: white;
+    border: 1px solid #E9EEEA;
+    border-radius: 13px;
+    padding: 25px;
+}
+
+@media (max-width: 600px) {
+    .sale-form {
+        padding: 16px;
+    }
+}
