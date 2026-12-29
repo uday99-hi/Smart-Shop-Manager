@@ -446,16 +446,18 @@ footer {
     background: white;
     border: 1px solid #E9EEEA;
     border-radius: 13px;
-    overflow: hidden;
+    overflow-x: auto;
+    width: 100%;
 }
 
 .table-header,
 .table-row {
     display: grid;
-    grid-template-columns: 1.5fr 1.5fr 1fr 1fr;
+    grid-template-columns: 1.5fr 1fr 1.2fr 1.2fr 1fr 1fr 0.7fr;
     align-items: center;
     gap: 12px;
-    padding: 17px 22px;
+    padding: 16px 20px;
+    min-width: 1050px;
 }
 
 .table-header {
@@ -471,6 +473,12 @@ footer {
     color: #526158;
 }
 
+.table-header span,
+.table-row span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
 .product-name {
     font-weight: 600;
     color: #26352C;
@@ -482,6 +490,7 @@ footer {
     border-radius: 20px;
     font-size: 11px;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 .status.sold {
