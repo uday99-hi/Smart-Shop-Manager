@@ -1,15 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nisarga Enterprises | Smart Shop Manager</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Nisarga Enterprises - Smart Shop Manager</title>
+    <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
 
-
+<!-- LOGIN SCREEN -->
 <div id="login-screen" class="login-screen">
     <div class="login-card">
         <div class="brand-icon">N</div>
@@ -19,27 +19,19 @@
         <form id="login-form">
             <div class="form-group">
                 <label>Email Address</label>
-                <input
-                    type="email"
-                    id="login-email"
-                    placeholder="Enter your email"
-                    required
-                >
+                <input type="email" id="login-email"
+                    placeholder="Enter your email" required>
             </div>
 
             <div class="form-group">
                 <label>Password</label>
-                <input
-                    type="password"
-                    id="login-password"
-                    placeholder="Enter your password"
-                    required
-                >
+                <input type="password" id="login-password"
+                    placeholder="Enter your password" required>
             </div>
 
             <p>
-    <a href="#" id="forgot-password">Forgot Password?</a>
-</p>
+                <a href="#" id="forgot-password">Forgot Password?</a>
+            </p>
 
             <p id="login-error"></p>
 
@@ -51,72 +43,89 @@
 </div>
 
 
-    <div class="app-container" id="app-container" style="display: none;">
+<!-- MAIN APPLICATION -->
+<div class="app-container" id="app-container" style="display:none;">
 
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="brand">
-                <div class="brand-icon">N</div>
-                <div>
-                    <h2>NISARGA</h2>
-                    <p>ENTERPRISES</p>
-                </div>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">N</div>
+            <div>
+                <h2>NISARGA</h2>
+                <p>ENTERPRISES</p>
             </div>
+        </div>
 
-            <nav class="navigation">
-                <a href="#" class="nav-link active">
-                    <span>▦</span> Dashboard
-                </a>
-                <a href="#" class="nav-link">
-                    <span>▣</span> Motor-Pump Sets
-                </a>
-                <a href="#" class="nav-link">
-                    <span>▤</span> Sales History
-                </a>
-                <a href="#" class="nav-link">
-                    <span>▥</span> Reports
-                </a>
-                <a href="#" class="nav-link">
-                    <span>▧</span> Calculators
-                </a>
-            </nav>
+        <nav class="navigation">
 
-            <div class="sidebar-footer">
-                <p>Smart Shop Manager</p>
-                <small>Version 1.0</small>
-            </div>
-        </aside>
+            <a href="#" class="nav-link active" id="dashboard-nav">
+                <span>▦</span> Dashboard
+            </a>
 
-        <!-- Main Content -->
-        <main class="main-content">
+            <a href="#" class="nav-link">
+                <span>▣</span> Motor-Pump Sets
+            </a>
 
-            
+            <a href="#" class="nav-link" id="sales-history-nav">
+    <span>▤</span> Sales History
+</a>
+
+            <a href="#" class="nav-link">
+                <span>▥</span> Reports
+            </a>
+
+            <a href="#" class="nav-link" id="calculator-nav">
+                <span>▧</span> Calculators
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Smart Shop Manager</p>
+            <small>Version 1.0</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+
+        <!-- DASHBOARD PAGE -->
+        <div id="dashboard-page">
 
             <header class="topbar">
-    <div>
-        <h1>Dashboard</h1>
-        <p>Welcome to Nisarga Enterprises</p>
-    </div>
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to Nisarga Enterprises</p>
+                </div>
 
-    <div class="topbar-right">
-        <div class="datetime">
-            <div id="current-date">Loading date...</div>
-            <div id="current-time">Loading time...</div>
-        </div>
-        <div class="profile">NE</div>
-    </div>
-</header>
+                <div class="topbar-right">
+                    <div class="datetime">
+                        <div id="current-date">Loading date...</div>
+                        <div id="current-time">Loading time...</div>
+                    </div>
 
+                    <div class="profile">NE</div>
+                </div>
+            </header>
+
+
+            <!-- WELCOME BANNER -->
             <section class="welcome-banner">
                 <div>
                     <p>SHOP OVERVIEW</p>
                     <h2>Manage your shop with ease.</h2>
                     <span>Your business at a glance.</span>
                 </div>
+
                 <div class="banner-icon">🌱</div>
             </section>
 
-            <!-- Summary Cards -->
+
+            <!-- SUMMARY CARDS -->
             <section class="stats-grid">
 
                 <div class="stat-card">
@@ -124,7 +133,6 @@
                     <p>Total Motors</p>
                     <h2>--</h2>
                     <small>Motor catalogue</small>
-    
                 </div>
 
                 <div class="stat-card">
@@ -151,229 +159,213 @@
             </section>
 
 
-<!-- Recent Activity -->
-<section class="recent-section">
+            <!-- RECENT SALES -->
+            <section class="recent-section">
 
-    <div class="section-heading">
-        <h2>Recent Sales Activity</h2>
-        <p>Keep track of your latest shop sales</p>
+                <div class="section-heading">
+                    <h2>Recent Sales Activity</h2>
+                    <p>Keep track of your latest shop sales</p>
+                </div>
+
+                <div class="recent-table" id="recent-sales-list">
+
+                    <div class="table-header">
+                        <span>Product</span>
+                        <span>Sale Date</span>
+                        <span>Quantity</span>
+                        <span>Status</span>
+                    </div>
+
+                    <p id="sales-loading">Loading sales...</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ADD STOCK -->
+            <section class="stock-entry-section">
+
+                <div class="section-heading">
+                    <h2>Add New Motor-Pump Set</h2>
+                    <p>Register a complete motor and pump set</p>
+                </div>
+
+                <form class="stock-form" id="stock-form">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Serial Number</label>
+                            <input type="text" id="serial-number"
+                                placeholder="Enter serial number" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phase</label>
+                            <select id="phase" required>
+                                <option value="">Select phase</option>
+                                <option>Single Phase</option>
+                                <option>Three Phase</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Motor HP</label>
+                            <input type="number" id="motor-hp"
+                                placeholder="Example: 7.5"
+                                step="0.5" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Pump Stages</label>
+                            <input type="number" id="pump-stages"
+                                placeholder="Example: 15" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Maximum Installation Depth</label>
+                            <input type="text" id="installation-depth"
+                                placeholder="Enter depth">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Maximum Delivery Head</label>
+                            <input type="text" id="delivery-head"
+                                placeholder="Enter delivery head">
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="add-stock-btn">
+                        + Add Stock
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- RECORD SALE -->
+            <section class="record-sale-section">
+
+                <div class="section-heading">
+                    <h2>Record a Sale</h2>
+                    <p>Record a complete motor-pump set sale</p>
+                </div>
+
+                <form class="sale-form" id="sale-form">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Customer Name</label>
+                            <input type="text" id="customer-name"
+                                placeholder="Enter customer name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Mobile Number</label>
+                            <input type="tel" id="customer-mobile"
+                                placeholder="Enter 10-digit mobile number"
+                                pattern="[0-9]{10}"
+                                maxlength="10" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Motor HP</label>
+                            <input type="number" id="sale-hp"
+                                placeholder="Enter motor HP"
+                                step="0.5" min="0.5" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Pump Stages</label>
+                            <input type="number" id="sale-stages"
+                                placeholder="Enter pump stages"
+                                min="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Serial Number</label>
+                            <input type="text" id="sale-serial"
+                                placeholder="Enter serial number" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Selling Price (₹)</label>
+                            <input type="number" id="selling-price"
+                                placeholder="Enter selling price"
+                                min="1" step="0.01" required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="add-stock-btn">
+                        Confirm Sale
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- STOCK LIST -->
+            <section class="stock-list-section">
+
+                <div class="section-heading">
+                    <h2>Motor-Pump Sets Stock</h2>
+                    <p>Oldest stock appears first (FIFO)</p>
+                </div>
+
+                <div class="stock-list-card">
+
+                    <div class="stock-list-header">
+                        <h3>Available Stock</h3>
+                        <span id="stock-count">0 Sets</span>
+                    </div>
+
+                    <div class="stock-search-filters">
+
+    <div class="form-group">
+        <label for="stock-hp-search">Search Motor HP</label>
+        <input
+            type="text"
+            id="stock-hp-search"
+            placeholder="Example: 3 HP, 5 HP"
+        >
     </div>
 
-    <div class="recent-table" id="recent-sales-list">
-
-        <div class="table-header">
-            <span>Product</span>
-            <span>Sale Date</span>
-            <span>Quantity</span>
-            <span>Status</span>
-        </div>
-
-        <p id="sales-loading">Loading sales...</p>
-
+    <div class="form-group">
+        <label for="stock-stages-search">Search Pump Stages</label>
+        <input
+            type="number"
+            id="stock-stages-search"
+            placeholder="Example: 12, 15, 20"
+            min="1"
+        >
     </div>
 
-</section>
+    <button type="button" id="clear-stock-search">
+        Clear Filters
+    </button>
 
-
-
-<!-- Add New Stock Section -->
-<section class="stock-entry-section">
-
-    <div class="section-heading">
-        <h2>Add New Motor-Pump Set</h2>
-        <p>Register a complete motor and pump set</p>
-    </div>
-
-    <form class="stock-form" id="stock-form">
-
-        <div class="form-grid">
-
-            <div class="form-group">
-                <label>Serial Number</label>
-                <input type="text" id="serial-number" placeholder="Enter serial number" required>
-            </div>
-
-             <div class="form-group">
-                <label>Phase</label>
-                <select id="phase" required>
-                    <option value="">Select phase</option>
-                    <option>Single Phase</option>
-                    <option>Three Phase</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>Motor HP</label>
-                <input type="number" id="motor-hp" placeholder="Example: 7.5" step="0.5" required>
-            </div>
-
-            <div class="form-group">
-                <label>Pump Stages</label>
-                <input type="number" id="pump-stages" placeholder="Example: 15" required>
-            </div>
-
-        
-
-            <div class="form-group">
-                <label>Maximum Installation Depth</label>
-                <input type="text" id="installation-depth" placeholder="Enter depth">
-            </div>
-
-            <div class="form-group">
-                <label>Maximum Delivery Head</label>
-                <input type="text" id="delivery-head" placeholder="Enter delivery head">
-            </div>
-
-        </div>
-
-        <button type="submit" class="add-stock-btn">
-            + Add Stock
-        </button>
-
-    </form>
-
-</section>
-
-
-
-<!-- Record Sale Section -->
-<section class="record-sale-section">
-
-    <div class="section-heading">
-        <h2>Record a Sale</h2>
-        <p>Record a complete motor-pump set sale</p>
-    </div>
-
-    <form class="sale-form" id="sale-form">
-
-        <div class="form-grid">
-
-
-        <div class="form-group">
-                <label>Customer Name</label>
-                <input
-                    type="text"
-                    id="customer-name"
-                    placeholder="Enter customer name"
-                    required
-                >
-            </div>
-
-
-
-            <div class="form-group">
-                <label>Mobile Number</label>
-                <input
-                    type="tel"
-                    id="customer-mobile"
-                    placeholder="Enter 10-digit mobile number"
-                    pattern="[0-9]{10}"
-                    maxlength="10"
-                    required
-                >
-            </div>
-
-
-
-<div class="form-group">
-    <label>Motor HP</label>
-    <input
-        type="number"
-        id="sale-hp"
-        placeholder="Enter motor HP"
-        step="0.5"
-        min="0.5"
-        required
-    >
 </div>
 
-<div class="form-group">
-    <label>Pump Stages</label>
-    <input
-        type="number"
-        id="sale-stages"
-        placeholder="Enter pump stages"
-        min="1"
-        required
-    >
-</div>
+                    <div id="stock-list">
+                        <div class="empty-stock">
+                            No stock added yet.
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
 
 
-      <div class="form-group">
-    <label>Serial Number</label>
-    <input
-        type="text"
-        id="sale-serial"
-        placeholder="Enter serial number"
-        required
-    >
-</div>
-
-
-            <div class="form-group">
-                <label>Selling Price (₹)</label>
-                <input
-                    type="number"
-                    id="selling-price"
-                    placeholder="Enter selling price"
-                    min="1"
-                    step="0.01"
-                    required
-                >
-            </div>
-
-        </div>
-
-        <button type="submit" class="add-stock-btn">
-            Confirm Sale
-        </button>
-
-    </form>
-
-</section>
-
-
-
-<!-- Motor-Pump Stock List -->
-<section class="stock-list-section">
-
-    <div class="section-heading">
-        <h2>Motor-Pump Sets Stock</h2>
-        <p>Oldest stock appears first (FIFO)</p>
-    </div>
-
-    <div class="stock-list-card">
-
-        <div class="stock-list-header">
-            <h3>Available Stock</h3>
-            <span id="stock-count">0 Sets</span>
-        </div>
-
-        <div class="stock-search">
-    <input
-        type="text"
-        id="stock-search"
-        placeholder="Search by HP, stages, phase or serial number..."
-    >
-</div>
-
-        <div id="stock-list">
-
-            <div class="empty-stock">
-                No stock added yet.
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-
-            <!-- Management Section -->
+            <!-- SHOP MANAGEMENT -->
             <section class="management-section">
+
                 <div class="section-heading">
                     <h2>Shop Management</h2>
                     <p>Quick access to your shop activities</p>
@@ -410,442 +402,242 @@
                     </div>
 
                 </div>
+
             </section>
 
-            <footer>
-                © 2026 Nisarga Enterprises. All rights reserved.
-            </footer>
+        </div>
 
-        </main>
-    </div>
+
+<!-- SALES HISTORY PAGE -->
+<section id="sales-history-page" style="display:none;">
+
+    <header class="topbar">
+        <div>
+            <h1>Sales History</h1>
+            <p>Complete records of sold motor-pump sets</p>
+        </div>
+    </header>
+
+    <section class="recent-section">
+
+        <div class="section-heading">
+            <h2>Sold Motor-Pump Sets</h2>
+            <p>Customer and product details for every sale</p>
+        </div>
+
+        <div class="stock-list-card">
+
+            <div class="stock-search">
+                <input
+                    type="text"
+                    id="sales-search"
+                    placeholder="Search serial number, customer, HP or mobile..."
+                >
+            </div>
+
+            <div id="sales-history-list">
+                <p>Loading sales history...</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</section>
+<!-- END SALES HISTORY PAGE -->
+
+        <!-- END DASHBOARD PAGE -->
+
+
+        <!-- CALCULATOR PAGE -->
+        <section id="calculator-page" style="display:none;">
+
+            <header class="topbar">
+                <div>
+                    <h1>Shop Calculators</h1>
+                    <p>Useful calculation tools for Nisarga Enterprises</p>
+                </div>
+            </header>
+
+
+            <!-- CALCULATOR TABS -->
+            <div class="calculator-tabs">
+
+                <button type="button"
+                    class="tab active"
+                    onclick="showCalculator('gst')">
+                    Reverse GST Calculator
+                </button>
+
+                <button type="button"
+                    class="tab"
+                    onclick="showCalculator('feet')">
+                    Feet to Metres
+                </button>
+
+            </div>
+
+
+            <!-- REVERSE GST -->
+            <section id="gstCalculator" class="calculator-section">
+
+                <div class="section-heading">
+                    <h2>Reverse GST Calculator</h2>
+                    <p>Find the original price when GST is already included.</p>
+                </div>
+
+                <div class="calculator-card">
+
+                    <div class="form-group">
+                        <label>Selling Price Including GST (₹)</label>
+                        <input type="number" id="sellingPrice"
+                            placeholder="Enter final selling price"
+                            min="0" step="0.01">
+                    </div>
+
+                    <div class="form-group">
+                        <label>GST Rate</label>
+                        <select id="gstRate">
+                            <option value="5">5%</option>
+                            <option value="12">12%</option>
+                            <option value="18" selected>18%</option>
+                            <option value="28">28%</option>
+                        </select>
+                    </div>
+
+                    <button type="button"
+                        class="add-stock-btn"
+                        onclick="calculateGST()">
+                        Calculate GST
+                    </button>
+
+                    <div class="calculator-results">
+
+                        <div class="result-item">
+                            <span>Original Price</span>
+                            <h3 id="originalPrice">₹0.00</h3>
+                        </div>
+
+                        <div class="result-item">
+                            <span>GST Amount</span>
+                            <h3 id="gstAmount">₹0.00</h3>
+                        </div>
+
+                        <div class="result-item">
+                            <span>Final Price</span>
+                            <h3 id="finalPrice">₹0.00</h3>
+                        </div>
+
+                        <div class="result-item">
+    <span>CGST (Half GST)</span>
+    <h3 id="cgstAmount">0.00</h3>
+</div>
+
+<div class="result-item">
+    <span>SGST (Half GST)</span>
+    <h3 id="sgstAmount">0.00</h3>
+</div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FEET TO METRES -->
+            <section id="feetCalculator"
+                class="calculator-section"
+                style="display:none;">
+
+                <div class="section-heading">
+                    <h2>Feet to Metres Converter</h2>
+                    <p>Convert measurements from feet into metres.</p>
+                </div>
+
+                <div class="calculator-card">
+
+                    <div class="form-group">
+                        <label>Measurement in Feet</label>
+                        <input type="number" id="feet"
+                            placeholder="Enter measurement in feet"
+                            min="0" step="any">
+                    </div>
+
+                    <button type="button"
+                        class="add-stock-btn"
+                        onclick="convertFeet()">
+                        Convert to Metres
+                    </button>
+
+                    <div class="calculator-results">
+
+                        <div class="result-item">
+                            <span>Feet</span>
+                            <h3 id="feetValue">0 ft</h3>
+                        </div>
+
+                        <div class="result-item">
+                            <span>Metres</span>
+                            <h3 id="metresValue">0.0000 m</h3>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+        <!-- END CALCULATOR PAGE -->
+
+
+        <footer>
+            © 2026 Nisarga Enterprises. All rights reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+
+
 
 <script>
-    function updateDateTime() {
-        const now = new Date();
+document.addEventListener("keydown", function(event) {
+    if (event.key !== "Enter") return;
 
-        document.getElementById("current-date").textContent =
-            now.toLocaleDateString("en-IN", {
-                weekday: "long",
-                day: "2-digit",
-                month: "long",
-                year: "numeric"
-            });
+    const active = document.activeElement;
 
-        document.getElementById("current-time").textContent =
-            now.toLocaleTimeString("en-IN", {
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit",
-                hour12: true
-            });
-    }
+    if (!active.closest("#calculator-page")) return;
 
-    updateDateTime();
-    setInterval(updateDateTime, 1000);
-</script>
-
-
-
-
-
-<script type="module">
-    import { db } from "./firebase.js";
-
-import {
-    collection,
-    getDocs,
-    addDoc,
-    query,
-    where,
-    doc,
-    runTransaction
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-    const stockList = document.getElementById("stock-list");
-    const stockCount = document.getElementById("stock-count");
-    const searchInput = document.getElementById("stock-search");
-    const recentSalesList = document.getElementById("recent-sales-list");
-    const stockForm = document.getElementById("stock-form");
-    const saleForm = document.getElementById("sale-form");
-    const saleSerial = document.getElementById("sale-serial");
-    const saleHp = document.getElementById("sale-hp");
-    const saleStages = document.getElementById("sale-stages");
-
-
-
-    let motorPumpStock = [];
-
-    stockForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const serial = document.getElementById("serial-number").value.trim().toUpperCase();
-    const hp = Number(document.getElementById("motor-hp").value);
-    const stages = Number(document.getElementById("pump-stages").value);
-    const phase = document.getElementById("phase").value;
-    const depth = document.getElementById("installation-depth").value.trim();
-    const head = document.getElementById("delivery-head").value.trim();
-
-    try {
-        const stockQuery = query(
-            collection(db, "available_stock"),
-            where("serialNumber", "==", serial)
-        );
-
-        const existingStock = await getDocs(stockQuery);
-
-        if (!existingStock.empty) {
-            alert("This serial number is already registered!");
-            return;
-        }
-
-        await addDoc(collection(db, "available_stock"), {
-            serialNumber: serial,
-            productName: "Texmo Motor-Pump Set",
-            hp: hp,
-            stages: stages,
-            phase: phase,
-            installationDepth: depth,
-            deliveryHead: head,
-            quantity: 1,
-            status: "Available",
-            addedAt: Date.now()
-        });
-
-        alert("Motor-pump set added successfully!");
-
-        stockForm.reset();
-        await loadStock();
-
-    } catch (error) {
-        console.error("Error adding stock:", error);
-        alert("Unable to add stock. Check the browser console.");
-    }
-});
-
-    async function loadStock() {
-        try {
-            const stockSnapshot = await getDocs(
-                collection(db, "available_stock")
-            );
-
-           motorPumpStock = stockSnapshot.docs.map(doc => {
-    const data = doc.data();
-    const cleanedData = {};
-
-    Object.keys(data).forEach(key => {
-        cleanedData[key.trim()] = data[key];
-    });
-
-    return {
-        id: doc.id,
-        ...cleanedData
-    };
-});
-
-console.log("Firestore documents found:", stockSnapshot.size);
-console.log("Stock records:", motorPumpStock);
-
-displayStock();
-
-
-        } catch (error) {
-            console.error("Error loading stock:", error);
-            stockList.textContent = "Unable to load stock. Please try again.";
-        }
-    }
-
-    saleForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const serial = saleSerial.value.trim().toUpperCase();
-    const hp = Number(saleHp.value);
-    const stages = Number(saleStages.value);
-    const customerName = document.getElementById("customer-name").value.trim();
-    const customerMobile = document.getElementById("customer-mobile").value.trim();
-    const sellingPrice = Number(document.getElementById("selling-price").value);
-
-    const stockItem = motorPumpStock.find(item =>
-        String(item.serialNumber || "").trim().toUpperCase() === serial
-    );
-
-    if (!stockItem) {
-        alert("Serial number not found in available stock!");
-        return;
-    }
-
-    if (String(stockItem.status || "").trim() !== "Available") {
-        alert("This motor-pump set is not available!");
-        return;
-    }
-
-    if (Number(stockItem.hp) !== hp || Number(stockItem.stages) !== stages) {
-        alert("Motor HP or pump stages do not match the stock record!");
-        return;
-    }
-
-    const stockRef = doc(db, "available_stock", stockItem.id);
-const saleRef = doc(collection(db, "sold_stock"));
-
-try {
-    await runTransaction(db, async (transaction) => {
-        const latestStock = await transaction.get(stockRef);
-
-        if (!latestStock.exists() ||
-            latestStock.data().status !== "Available") {
-            throw new Error("This stock is no longer available!");
-        }
-
-        transaction.update(stockRef, {
-            status: "Sold",
-            soldAt: Date.now()
-        });
-
-        transaction.set(saleRef, {
-            serialNumber: serial,
-            hp: hp,
-            stages: stages,
-            customerName: customerName,
-            customerMobile: customerMobile,
-            sellingPrice: sellingPrice,
-            soldAt: Date.now(),
-            status: "Sold"
-        });
-    });
-
-    alert("Sale recorded successfully!");
-
-    saleForm.reset();
-    await loadStock();
-
-} catch (error) {
-    console.error("Error recording sale:", error);
-    alert(error.message || "Unable to record sale.");
-}
-});
-
-    function displayStock() {
-
-        function loadSaleDropdown() {
-    saleSerial.innerHTML = '<option value="">Select serial number</option>';
-
-    const availableStock = motorPumpStock.filter(item =>
-        String(item.status || "").trim() === "Available"
-    );
-
-    availableStock.forEach(item => {
-        const option = document.createElement("option");
-        option.value = item.serialNumber;
-        option.textContent = item.serialNumber + " - " +
-            (item.hp || "-") + " HP, " +
-            (item.stages || "-") + " stages";
-
-        saleSerial.appendChild(option);
-    });
-}
-        stockList.innerHTML = "";
-
-        const searchText = searchInput.value.trim().toLowerCase();
-
-        const availableStock = motorPumpStock.filter(item => {
-    const statusKey = Object.keys(item).find(
-        key => key.trim() === "status"
-    );
-
-    return statusKey &&
-        String(item[statusKey]).trim() === "Available";
-});
-
-        const filteredStock = availableStock.filter(item => {
-            return (
-                (item.serialNumber || "").toLowerCase().includes(searchText) ||
-                (item.productName || "").toLowerCase().includes(searchText) ||
-                String(item.hp || "").includes(searchText) ||
-                String(item.stages || "").includes(searchText) ||
-                (item.phase || "").toLowerCase().includes(searchText)
-            );
-        });
-
-        stockCount.textContent = filteredStock.length + " Sets";
-
-        if (filteredStock.length === 0) {
-            stockList.textContent = searchText
-                ? "No matching available sets found."
-                : "No stock added yet.";
-            return;
-        }
-
-        filteredStock.forEach(item => {
-            const stockItem = document.createElement("div");
-            stockItem.className = "stock-item";
-
-            const details = document.createElement("div");
-
-            const heading = document.createElement("h4");
-            heading.textContent = item.serialNumber || "No serial number";
-
-            const product = document.createElement("p");
-            product.textContent = item.productName || "Motor-Pump Set";
-
-            const hp = document.createElement("p");
-            hp.textContent = "Motor: " + (item.hp ?? "-") + " HP";
-
-            const stages = document.createElement("p");
-            stages.textContent = "Pump: " + (item.stages ?? "-") + " stages";
-
-            const phase = document.createElement("p");
-            phase.textContent = "Phase: " + (item.phase || "-");
-
-            const quantity = document.createElement("p");
-            quantity.textContent = "Quantity: " + (item.quantity ?? 0);
-
-            details.append(heading, product, hp, stages, phase, quantity);
-
-            const status = document.createElement("span");
-            status.className = "stock-available";
-            status.textContent = "Available";
-
-            stockItem.append(details, status);
-            stockList.appendChild(stockItem);
-        });
-    }
-
-    async function loadRecentSales() {
-    try {
-        const salesSnapshot = await getDocs(
-            collection(db, "sold_stock")
-        );
-
-        const sales = salesSnapshot.docs.map(document => ({
-            id: document.id,
-            ...document.data()
-        }));
-
-        sales.sort((a, b) => Number(b.soldAt) - Number(a.soldAt));
-
-        recentSalesList.innerHTML = `
-    <div class="table-header">
-        <span>Product</span>
-        <span>Serial Number</span>
-        <span>Customer</span>
-        <span>Mobile</span>
-        <span>Selling Price</span>
-        <span>Sale Date</span>
-        <span>Status</span>
-    </div>
-`;
-
-        if (sales.length === 0) {
-            recentSalesList.innerHTML += "<p>No sales recorded yet.</p>";
-            return;
-        }
-
-       sales.slice(0, 10).forEach(sale => {
-    const row = document.createElement("div");
-    row.className = "table-row";
-
-    const values = [
-        `Texmo ${sale.hp}HP - ${sale.stages} stages`,
-        sale.serialNumber || "-",
-        sale.customerName || "-",
-        sale.customerMobile || "-",
-        "₹" + Number(sale.sellingPrice || 0).toLocaleString("en-IN"),
-        new Date(sale.soldAt).toLocaleDateString("en-IN"),
-        "Sold"
+    const gstInputs = [
+        document.getElementById("sellingPrice"),
+        document.getElementById("gstRate")
     ];
 
-    values.forEach((value, index) => {
-        const span = document.createElement("span");
+    const feetInput = document.getElementById("feet");
 
-        if (index === 0) {
-            span.className = "product-name";
-        }
-
-        if (index === 6) {
-            span.className = "status sold";
-        }
-
-        span.textContent = value;
-        row.appendChild(span);
-    });
-
-    recentSalesList.appendChild(row);
-});
-
-    } catch (error) {
-        console.error("Error loading sales:", error);
-        recentSalesList.textContent = "Unable to load sales history.";
-    }
-}
-
-    searchInput.addEventListener("input", displayStock);
-
-loadStock();
-loadRecentSales();
-    
-</script>
-
-
-
-<script type="module">
-    import {
-    loginUser,
-    resetPassword,
-    checkLogin
-} from "./firebase.js";
-
-    const loginScreen = document.getElementById("login-screen");
-    const loginForm = document.getElementById("login-form");
-    const loginError = document.getElementById("login-error");
-    const forgotPassword = document.getElementById("forgot-password");
-
-forgotPassword.addEventListener("click", async function(event) {
-    event.preventDefault();
-
-    const email = document.getElementById("login-email").value.trim();
-
-    if (!email) {
-        loginError.textContent = "Enter your email address first.";
-        return;
-    }
-
-    try {
-        await resetPassword(email);
-        loginError.textContent = "Password reset email sent. Check your inbox.";
-    } catch (error) {
-        console.error(error);
-        loginError.textContent = error.message;
-    }
-});
-    const appContainer = document.getElementById("app-container");
-
-    // Handle login form
-    loginForm.addEventListener("submit", async function(event) {
+    if (gstInputs.includes(active)) {
         event.preventDefault();
 
-        const email = document.getElementById("login-email").value.trim();
-        const password = document.getElementById("login-password").value;
-
-        loginError.textContent = "Signing in...";
-
-        try {
-            await loginUser(email, password);
-            loginError.textContent = "";
-        } catch (error) {
-            console.error(error);
-            loginError.textContent = "Login failed. Check your email and password.";
-        }
-    });
-
-    // Check whether the user is signed in
-    checkLogin(function(user) {
-        if (user) {
-            loginScreen.style.display = "none";
-            appContainer.style.display = "flex";
-            console.log("Owner signed in:", user.email);
+        if (active === gstInputs[0]) {
+            gstInputs[1].focus();
         } else {
-            loginScreen.style.display = "flex";
-            appContainer.style.display = "none";
+            calculateGST();
         }
-    });
+    } else if (active === feetInput) {
+        event.preventDefault();
+        convertFeet();
+    }
+});
 </script>
+
+
+
+<!-- SEPARATE JAVASCRIPT FILES -->
+<script src="./calculator.js"></script>
+<script type="module" src="./app.js"></script>
+<script type="module" src="./stock.js"></script>
 </body>
 </html>
