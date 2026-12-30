@@ -774,3 +774,156 @@ footer {
         padding: 16px;
     }
 }
+
+
+/* CALCULATOR PAGE */
+
+.calculator-tabs {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.calculator-tabs .tab {
+    padding: 12px 20px;
+    border: 1px solid #DCE5DF;
+    border-radius: 8px;
+    background: white;
+    color: #26352C;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.calculator-tabs .tab.active {
+    background: #176B43;
+    color: white;
+    border-color: #176B43;
+}
+
+.calculator-section {
+    margin-top: 25px;
+}
+
+.calculator-card {
+    max-width: 650px;
+    background: white;
+    padding: 25px;
+    border: 1px solid #E9EEEA;
+    border-radius: 13px;
+    margin-top: 20px;
+}
+
+.calculator-card .form-group {
+    margin-bottom: 20px;
+}
+
+.calculator-card input,
+.calculator-card select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #DCE5DF;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.calculator-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.result-item {
+    padding: 18px;
+    background: #F2F7F3;
+    border-radius: 10px;
+}
+
+.result-item span {
+    color: #718078;
+    font-size: 13px;
+}
+
+.result-item h3 {
+    color: #176B43;
+    margin-top: 10px;
+    font-size: 19px;
+}
+
+
+
+.sales-history-table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+}
+
+.sales-history-table th,
+.sales-history-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #E9EEEA;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.sales-history-table th {
+    background: #F2F7F3;
+    color: #176B43;
+    font-weight: 500;
+}
+
+.sales-history-table tr:hover {
+    background: #F8FBF8;
+}
+
+.highlight-spec {
+    font-size: 10px;
+    margin: 8px 0;
+    color: #07090b;
+}
+
+.highlight-spec strong {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0c0c0c;
+}
+
+.stock-search-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+    margin: 20px 0;
+}
+
+.stock-search-filters .form-group {
+    margin-bottom: 0;
+}
+
+.stock-search-filters input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#clear-stock-search {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #e8eef5;
+    color: #102A43;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .stock-search-filters {
+        grid-template-columns: 1fr;
+    }
+}
