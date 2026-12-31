@@ -59,7 +59,11 @@
 
         <nav class="navigation">
 
-            <a href="#" class="nav-link active" id="dashboard-nav">
+            <a href="#" class="nav-link active" id="catalogue-nav">
+                <span>₹</span> Motor Rate Finder
+            </a>
+
+            <a href="#" class="nav-link" id="dashboard-nav">
                 <span>▦</span> Dashboard
             </a>
 
@@ -93,8 +97,50 @@
     <main class="main-content">
 
 
+        <!-- MOTOR RATE FINDER -->
+        <section id="catalogue-page" style="display:none;">
+            <header class="topbar">
+                <div>
+                    <h1>Motor Rate Finder</h1>
+                    <p>Texmo standard selling prices</p>
+                </div>
+            </header>
+            <div class="stock-list-card catalogue-card">
+                <div class="stock-list-header">
+                    <h3>Motor catalogue</h3>
+                    <span id="catalogue-count">0 products</span>
+                </div>
+                <div class="stock-search-filters">
+                    <div class="form-group">
+                        <label for="catalogue-hp">Motor HP</label>
+                        <input type="text" id="catalogue-hp" placeholder="Example: 7.5 HP" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="catalogue-stages">Pump stages</label>
+                        <input type="number" id="catalogue-stages" min="1" step="1" placeholder="Example: 15">
+                    </div>
+                    <button type="button" id="catalogue-clear">Clear Filters</button>
+                </div>
+                <div class="catalogue-types" aria-label="Product type">
+                    <button type="button" data-catalogue-type="all" aria-pressed="true">All products</button>
+                    <button type="button" data-catalogue-type="complete_set" aria-pressed="false">Complete sets</button>
+                    <button type="button" data-catalogue-type="motor_only" aria-pressed="false">Motor only</button>
+                </div>
+                <p class="catalogue-note">Catalogue prices only. Check Available Stock for actual availability.</p>
+                <p id="catalogue-status" role="status"></p>
+                <div id="catalogue-results" aria-live="polite"></div>
+                <details class="catalogue-import">
+                    <summary>Import catalogue into Firebase</summary>
+                    <p>Choose the supplied motor-catalogue.json file. Existing catalogue documents are kept unchanged.</p>
+                    <input type="file" id="catalogue-file" accept=".json,application/json">
+                    <button type="button" id="catalogue-import-btn" class="add-stock-btn">Import missing products</button>
+                    <p id="catalogue-import-status" role="status"></p>
+                </details>
+            </div>
+        </section>
+
         <!-- DASHBOARD PAGE -->
-        <div id="dashboard-page">
+        <div id="dashboard-page" style="display:none;">
 
             <header class="topbar">
                 <div>
@@ -475,6 +521,12 @@
                     Feet to Metres
                 </button>
 
+                <button type="button"
+    class="tab"
+    onclick="showCalculator('simple')">
+    Simple Calculator
+</button>
+
             </div>
 
 
@@ -588,6 +640,66 @@
 
             </section>
 
+            <!-- SIMPLE CALCULATOR -->
+
+<section id="simpleCalculator"
+    class="calculator-section"
+    style="display: none;">
+
+    <div class="section-heading">
+        <h2>Simple Calculator</h2>
+    </div>
+
+    <div class="calculator-card simple-calculator-card">
+
+        <!-- Calculator Display -->
+
+        <div class="simple-display">
+
+            <div id="simple-operation"></div>
+
+            <output id="simple-result">0</output>
+
+        </div>
+
+        <!-- Calculator Buttons -->
+
+        <div class="simple-keys">
+
+            <button type="button" data-calc-key="clear">AC</button>
+            <button type="button" data-calc-key="delete">⌫</button>
+            <button type="button" data-calc-key="%">%</button>
+            <button type="button" data-calc-key="/">÷</button>
+
+            <button type="button" data-calc-key="7">7</button>
+            <button type="button" data-calc-key="8">8</button>
+            <button type="button" data-calc-key="9">9</button>
+            <button type="button" data-calc-key="*">×</button>
+
+            <button type="button" data-calc-key="4">4</button>
+            <button type="button" data-calc-key="5">5</button>
+            <button type="button" data-calc-key="6">6</button>
+            <button type="button" data-calc-key="-">−</button>
+
+            <button type="button" data-calc-key="1">1</button>
+            <button type="button" data-calc-key="2">2</button>
+            <button type="button" data-calc-key="3">3</button>
+            <button type="button" data-calc-key="+">+</button>
+
+            <button type="button" data-calc-key="0"
+                class="simple-zero">0</button>
+
+            <button type="button" data-calc-key=".">.</button>
+
+            <button type="button" data-calc-key="="
+                class="simple-equals">=</button>
+
+        </div>
+
+    </div>
+
+</section>
+
         </section>
         <!-- END CALCULATOR PAGE -->
 
@@ -603,41 +715,13 @@
 
 
 
-<script>
-document.addEventListener("keydown", function(event) {
-    if (event.key !== "Enter") return;
 
-    const active = document.activeElement;
-
-    if (!active.closest("#calculator-page")) return;
-
-    const gstInputs = [
-        document.getElementById("sellingPrice"),
-        document.getElementById("gstRate")
-    ];
-
-    const feetInput = document.getElementById("feet");
-
-    if (gstInputs.includes(active)) {
-        event.preventDefault();
-
-        if (active === gstInputs[0]) {
-            gstInputs[1].focus();
-        } else {
-            calculateGST();
-        }
-    } else if (active === feetInput) {
-        event.preventDefault();
-        convertFeet();
-    }
-});
-</script>
 
 
 
 <!-- SEPARATE JAVASCRIPT FILES -->
 <script src="./calculator.js"></script>
 <script type="module" src="./app.js"></script>
-<script type="module" src="./stock.js"></script>
+
 </body>
 </html>

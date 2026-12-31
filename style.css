@@ -927,3 +927,204 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* Motor rate finder */
+#catalogue-clear {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #e8eef5;
+    color: #102A43;
+    cursor: pointer;
+}
+.catalogue-types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.catalogue-types button {
+    padding: 8px 14px;
+    border: 1px solid #DCE5DF;
+    border-radius: 8px;
+    background: white;
+    color: #26352C;
+    cursor: pointer;
+}
+.catalogue-types button[aria-pressed="true"] {
+    background: #176B43;
+    color: white;
+    border-color: #176B43;
+}
+.catalogue-note, #catalogue-status, .catalogue-empty {
+    color: #526158;
+    font-size: 13px;
+    margin: 8px 0;
+}
+#catalogue-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+.catalogue-product {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid #DCE5DF;
+    border-radius: 10px;
+    background: #fff;
+}
+.catalogue-product h3 {
+    font-size: 14px;
+    color: #526158;
+}
+.catalogue-spec {
+    font-size: 20px;
+    font-weight: 700;
+    color: #26352C;
+    margin: 7px 0;
+}
+.catalogue-price {
+    display: grid;
+    gap: 4px;
+    color: #176B43;
+}
+.catalogue-price small { font-size: 11px; }
+.catalogue-price strong { font-size: 24px; }
+.catalogue-import {
+    border-top: 1px solid #DCE5DF;
+    padding-top: 16px;
+    margin-top: 24px;
+    color: #526158;
+    font-size: 13px;
+}
+.catalogue-import summary { cursor: pointer; font-weight: 600; }
+.catalogue-import p { margin: 12px 0; }
+.catalogue-import input { max-width: 100%; margin: 8px 12px 8px 0; }
+#catalogue-import-btn:disabled { opacity: .6; cursor: wait; }
+
+
+/* SIMPLE CALCULATOR */
+
+.simple-calculator-card {
+    max-width: 380px;
+    padding: 20px;
+}
+
+
+/* Calculator Display */
+
+.simple-display {
+    background: #F2F7F3;
+    border: 1px solid #DCE5DF;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: right;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+#simple-operation {
+    font-size: 14px;
+    color: #718078;
+    min-height: 20px;
+}
+
+#simple-result {
+    display: block;
+    font-size: 36px;
+    font-weight: 700;
+    color: #176B43;
+    margin-top: 8px;
+}
+
+
+/* Calculator Button Layout */
+
+.simple-keys {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+
+/* Button Styling */
+
+.simple-keys button {
+    min-height: 55px;
+    border: 1px solid #DCE5DF;
+    border-radius: 9px;
+    background: white;
+    font-size: 20px;
+    font-weight: 600;
+    color: #26352C;
+    cursor: pointer;
+}
+
+.simple-keys button:hover {
+    background: #F2F7F3;
+}
+
+.simple-keys button:active {
+    transform: scale(0.95);
+}
+
+
+/* Arithmetic Operator Buttons */
+
+.simple-keys button:nth-child(4n):not(.simple-equals) {
+    background: #E8F5EC;
+    color: #176B43;
+}
+
+
+/* Zero Button */
+
+.simple-zero {
+    grid-column: span 2;
+}
+
+
+/* Equals Button */
+
+.simple-keys .simple-equals {
+    background: #176B43;
+    color: white;
+}
+
+.simple-keys .simple-equals:hover {
+    background: #125334;
+}
+
+
+/* All Clear Button */
+
+.simple-keys button[data-calc-key="clear"] {
+    background: #FDECEC;
+    color: #C62828;
+}
+
+
+/* Mobile Responsive Design */
+
+@media (max-width: 600px) {
+
+    .simple-calculator-card {
+        max-width: 100%;
+        padding: 15px;
+    }
+
+    .simple-keys button {
+        min-height: 50px;
+        font-size: 18px;
+    }
+
+    #simple-result {
+        font-size: 30px;
+    }
+
+}

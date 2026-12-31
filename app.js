@@ -4,6 +4,8 @@ import {
     resetPassword,
     checkLogin
 } from "./firebase.js";
+import "./stock.js";
+import { loadCatalogue, clearCatalogueSession } from "./catalogue.js";
 
 // DATE AND TIME
 function updateDateTime() {
@@ -36,6 +38,8 @@ setInterval(updateDateTime, 1000);
 
 // PAGE NAVIGATION
 
+const cataloguePage = document.getElementById("catalogue-page");
+const catalogueNav = document.getElementById("catalogue-nav");
 const dashboardPage = document.getElementById("dashboard-page");
 const calculatorPage = document.getElementById("calculator-page");
 const salesHistoryPage = document.getElementById("sales-history-page");
@@ -45,7 +49,7 @@ const calculatorNav = document.getElementById("calculator-nav");
 const salesHistoryNav = document.getElementById("sales-history-nav");
 
 function updateActiveNav(activeNav) {
-    [dashboardNav, calculatorNav, salesHistoryNav].forEach(nav => {
+    [catalogueNav, dashboardNav, calculatorNav, salesHistoryNav].forEach(nav => {
         nav.classList.remove("active");
     });
 
@@ -53,6 +57,7 @@ function updateActiveNav(activeNav) {
 }
 
 function openDashboard() {
+    cataloguePage.style.display = "none";
     dashboardPage.style.display = "block";
     calculatorPage.style.display = "none";
     salesHistoryPage.style.display = "none";
@@ -61,6 +66,7 @@ function openDashboard() {
 }
 
 function openCalculators() {
+    cataloguePage.style.display = "none";
     dashboardPage.style.display = "none";
     calculatorPage.style.display = "block";
     salesHistoryPage.style.display = "none";
@@ -71,6 +77,7 @@ function openCalculators() {
 }
 
 function openSalesHistory() {
+    cataloguePage.style.display = "none";
     dashboardPage.style.display = "none";
     calculatorPage.style.display = "none";
     salesHistoryPage.style.display = "block";
@@ -81,6 +88,20 @@ function openSalesHistory() {
         window.loadSalesHistory();
     }
 }
+
+function openCatalogue() {
+    dashboardPage.style.display = "none";
+    calculatorPage.style.display = "none";
+    salesHistoryPage.style.display = "none";
+    cataloguePage.style.display = "block";
+    updateActiveNav(catalogueNav);
+    loadCatalogue();
+}
+
+catalogueNav.addEventListener("click", function(event) {
+    event.preventDefault();
+    openCatalogue();
+});
 
 dashboardNav.addEventListener("click", function(event) {
     event.preventDefault();
@@ -177,23 +198,11 @@ checkLogin(function(user) {
         loginScreen.style.display = "none";
         appContainer.style.display = "flex";
         console.log("Owner signed in:", user.email);
-    } else {
-        loginScreen.style.display = "flex";
-        appContainer.style.display = "none";
-    }
-});
-
-checkLogin(function(user) {
-    if (user) {
-        loginScreen.style.display = "none";
-        appContainer.style.display = "flex";
-
-        console.log("Owner signed in:", user.email);
-
+        openCatalogue();
         window.loadStock();
         window.loadRecentSales();
-
     } else {
+        clearCatalogueSession();
         loginScreen.style.display = "flex";
         appContainer.style.display = "none";
     }
