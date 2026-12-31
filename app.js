@@ -38,84 +38,100 @@ setInterval(updateDateTime, 1000);
 
 // PAGE NAVIGATION
 
-const cataloguePage = document.getElementById("catalogue-page");
-const catalogueNav = document.getElementById("catalogue-nav");
-const dashboardPage = document.getElementById("dashboard-page");
-const calculatorPage = document.getElementById("calculator-page");
-const salesHistoryPage = document.getElementById("sales-history-page");
+const pages = {
+    catalogue: document.getElementById("catalogue-page"),
+    dashboard: document.getElementById("dashboard-page"),
+    motorPump: document.getElementById("motor-pump-page"),
+    salesHistory: document.getElementById("sales-history-page"),
+    calculator: document.getElementById("calculator-page")
+};
 
-const dashboardNav = document.getElementById("dashboard-nav");
-const calculatorNav = document.getElementById("calculator-nav");
-const salesHistoryNav = document.getElementById("sales-history-nav");
+const navLinks = {
+    catalogue: document.getElementById("catalogue-nav"),
+    dashboard: document.getElementById("dashboard-nav"),
+    motorPump: document.getElementById("motor-pump-nav"),
+    salesHistory: document.getElementById("sales-history-nav"),
+    calculator: document.getElementById("calculator-nav")
+};
 
-function updateActiveNav(activeNav) {
-    [catalogueNav, dashboardNav, calculatorNav, salesHistoryNav].forEach(nav => {
+
+// SHOW SELECTED PAGE
+
+function showPage(pageName) {
+
+    // Hide all pages
+
+    Object.values(pages).forEach(page => {
+        page.style.display = "none";
+    });
+
+    // Remove active styling from all navigation links
+
+    Object.values(navLinks).forEach(nav => {
         nav.classList.remove("active");
     });
 
-    activeNav.classList.add("active");
+    // Display selected page
+
+    pages[pageName].style.display = "block";
+
+    navLinks[pageName].classList.add("active");
+
 }
 
-function openDashboard() {
-    cataloguePage.style.display = "none";
-    dashboardPage.style.display = "block";
-    calculatorPage.style.display = "none";
-    salesHistoryPage.style.display = "none";
 
-    updateActiveNav(dashboardNav);
-}
-
-function openCalculators() {
-    cataloguePage.style.display = "none";
-    dashboardPage.style.display = "none";
-    calculatorPage.style.display = "block";
-    salesHistoryPage.style.display = "none";
-
-    updateActiveNav(calculatorNav);
-
-    window.showCalculator("gst");
-}
-
-function openSalesHistory() {
-    cataloguePage.style.display = "none";
-    dashboardPage.style.display = "none";
-    calculatorPage.style.display = "none";
-    salesHistoryPage.style.display = "block";
-
-    updateActiveNav(salesHistoryNav);
-
-    if (window.loadSalesHistory) {
-        window.loadSalesHistory();
-    }
-}
+// OPEN INDIVIDUAL PAGES
 
 function openCatalogue() {
-    dashboardPage.style.display = "none";
-    calculatorPage.style.display = "none";
-    salesHistoryPage.style.display = "none";
-    cataloguePage.style.display = "block";
-    updateActiveNav(catalogueNav);
+    showPage("catalogue");
     loadCatalogue();
 }
 
-catalogueNav.addEventListener("click", function(event) {
+function openDashboard() {
+    showPage("dashboard");
+}
+
+function openMotorPump() {
+    showPage("motorPump");
+    window.loadStock();
+}
+
+function openSalesHistory() {
+    showPage("salesHistory");
+    window.loadSalesHistory();
+}
+
+function openCalculators() {
+    showPage("calculator");
+    window.showCalculator("gst");
+}
+
+
+// NAVIGATION EVENT LISTENERS
+
+navLinks.catalogue.addEventListener("click", function(event) {
     event.preventDefault();
     openCatalogue();
 });
 
-dashboardNav.addEventListener("click", function(event) {
+navLinks.dashboard.addEventListener("click", function(event) {
     event.preventDefault();
     openDashboard();
 });
 
-calculatorNav.addEventListener("click", function(event) {
+navLinks.motorPump.addEventListener("click", function(event) {
     event.preventDefault();
-    openCalculators();
+    openMotorPump();
 });
 
-salesHistoryNav.addEventListener("click", function(event) {
+navLinks.salesHistory.addEventListener("click", function(event) {
     event.preventDefault();
     openSalesHistory();
+});
+
+navLinks.calculator.addEventListener("click", function(event) {
+    event.preventDefault();
+    openCalculators();
 });
 
 
