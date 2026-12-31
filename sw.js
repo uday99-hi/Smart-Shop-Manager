@@ -1,11 +1,16 @@
 
-const CACHE_NAME = "smart-shop-v2";
+const CACHE_NAME = "smart-shop-v4";
 
 const FILES_TO_CACHE = [
     "./",
     "./index.html",
     "./style.css",
     "./script.js",
+    "./app.js",
+    "./stock.js",
+    "./calculator.js",
+    "./catalogue.js",
+    "./catalogue-search.js",
     "./firebase.js",
     "./manifest.json",
     "./icon-192.png",
