@@ -1,14 +1,13 @@
-
 {
-    "name": "Smart Shop Manager",
-    "short_name": "Smart Shop",
-    "description": "Manage Texmo motors, pumpsets, inventory, daily sales and calculators.",
+    "name": "Nisarga Enterprises - Smart Shop Manager",
+    "short_name": "Nisarga Shop",
+    "description": "Manage Texmo motor-pump sets, stock, sales, motor prices and business reports.",
     "start_url": "./index.html",
     "scope": "./",
     "display": "standalone",
     "orientation": "any",
-    "background_color": "#eef2f7",
-    "theme_color": "#174477",
+    "background_color": "#F5F7F6",
+    "theme_color": "#176B43",
     "icons": [
         {
             "src": "./icon-192.png",
