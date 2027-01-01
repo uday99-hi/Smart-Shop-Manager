@@ -153,31 +153,37 @@ try {
             soldAt: Date.now()
         });
 
-        transaction.set(saleRef, {
-           serialNumber: serial,
-productName: stockItem.productName || "Texmo Motor-Pump Set",
-hp: hp,
-stages: stages,
-phase: stockItem.phase || "",
-installationDepth: stockItem.installationDepth || "",
-deliveryHead: stockItem.deliveryHead || "",
-customerName: customerName,
-        });
+transaction.set(saleRef, {
+    serialNumber: serial,
+    productName: stockItem.productName || "Texmo Motor-Pump Set",
+    hp: hp,
+    stages: stages,
+    phase: stockItem.phase || "",
+    installationDepth: stockItem.installationDepth || "",
+    deliveryHead: stockItem.deliveryHead || "",
+    customerName: customerName,
+    customerMobile: customerMobile,
+    sellingPrice: sellingPrice,
+      quantity: 1,
+    soldAt: Date.now(),
+    status: "Sold"
+});
+
     });
 
     alert("Sale recorded successfully!");
 
     saleForm.reset();
     await loadStock();
+    await loadRecentSales();
 
 } catch (error) {
+
     console.error("Error recording sale:", error);
     alert(error.message || "Unable to record sale.");
+
 }
 });
-
-    
-
 
 
 

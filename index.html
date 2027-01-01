@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nisarga Enterprises - Smart Shop Manager</title>
     <link rel="stylesheet" href="./style.css">
+    <link rel="manifest" href="./manifest.json">
+
+<meta name="theme-color" content="#176B43">
+
+<link rel="icon" type="image/png" href="./icon-192.png">
 </head>
 
 <body>
@@ -75,9 +80,9 @@
     <span>▤</span> Sales History
 </a>
 
-            <a href="#" class="nav-link">
-                <span>▥</span> Reports
-            </a>
+            <a href="#" class="nav-link" id="reports-nav">
+    <span>▥</span> Reports
+</a>
 
             <a href="#" class="nav-link" id="calculator-nav">
                 <span>▧</span> Calculators
@@ -171,38 +176,39 @@
             </section>
 
 
-            <!-- SUMMARY CARDS -->
-            <section class="stats-grid">
+           <!-- SUMMARY CARDS -->
 
-                <div class="stat-card">
-                    <div class="stat-icon green">▣</div>
-                    <p>Total Motors</p>
-                    <h2>--</h2>
-                    <small>Motor catalogue</small>
-                </div>
+<section class="stats-grid">
 
-                <div class="stat-card">
-                    <div class="stat-icon red">₹</div>
-                    <p>Today's Sales</p>
-                    <h2>--</h2>
-                    <small>Daily sales amount</small>
-                </div>
+    <div class="stat-card">
+        <div class="stat-icon green">▣</div>
+        <p>Motor Catalogue</p>
+        <h2 id="dashboard-catalogue-count">--</h2>
+        <small>Total product variants</small>
+    </div>
 
-                <div class="stat-card">
-                    <div class="stat-icon blue">✓</div>
-                    <p>Available Stock</p>
-                    <h2>--</h2>
-                    <small>Motors available</small>
-                </div>
+    <div class="stat-card">
+        <div class="stat-icon blue">✓</div>
+        <p>Available Stock</p>
+        <h2 id="dashboard-available-count">--</h2>
+        <small>Motor-pump sets available</small>
+    </div>
 
-                <div class="stat-card">
-                    <div class="stat-icon orange">!</div>
-                    <p>Sold Out</p>
-                    <h2>--</h2>
-                    <small>Out of stock</small>
-                </div>
+    <div class="stat-card">
+        <div class="stat-icon orange">▤</div>
+        <p>Sold Motors</p>
+        <h2 id="dashboard-sold-count">--</h2>
+        <small>All-time sold units</small>
+    </div>
 
-            </section>
+    <div class="stat-card">
+        <div class="stat-icon green">✓</div>
+        <p>Today's Sales</p>
+        <h2 id="dashboard-today-count">--</h2>
+        <small>Motors sold today</small>
+    </div>
+
+</section>
 
 
             <!-- RECENT SALES -->
@@ -512,6 +518,95 @@
 </section>
 <!-- END SALES HISTORY PAGE -->
 
+
+<!-- REPORTS PAGE -->
+
+<section id="reports-page" style="display:none;">
+
+    <header class="topbar">
+        <div>
+            <h1>Reports</h1>
+            <p>Monthly sales and business records</p>
+        </div>
+    </header>
+
+
+    <!-- MONTH SELECTION -->
+
+    <div class="stock-list-card">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="report-month">Select Month</label>
+                <input type="month" id="report-month">
+            </div>
+
+        </div>
+
+        <button type="button"
+            class="add-stock-btn"
+            id="generate-report">
+            Generate Report
+        </button>
+
+    </div>
+
+
+    <!-- REPORT SUMMARY -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon green">▣</div>
+            <p>Motor-Pump Sets Sold</p>
+            <h2 id="report-sold-count">--</h2>
+            <small>Selected month</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon blue">✓</div>
+            <p>Sales Transactions</p>
+            <h2 id="report-transaction-count">--</h2>
+            <small>Selected month</small>
+        </div>
+
+    </section>
+
+
+    <!-- MONTHLY SALES DETAILS -->
+
+    <section class="recent-section">
+
+        <div class="section-heading">
+
+            <h2>Monthly Sales Records</h2>
+
+            <p>View and export monthly sales details</p>
+
+        </div>
+
+        <div class="stock-list-card">
+
+            <button type="button"
+                class="add-stock-btn"
+                id="export-report"
+                disabled>
+                Export to Excel
+            </button>
+
+            <div id="report-sales-list">
+                <p>Select a month to generate a report.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</section>
+
+<!-- END REPORTS PAGE -->
+
         <!-- END DASHBOARD PAGE -->
 
 
@@ -742,6 +837,7 @@
 <!-- SEPARATE JAVASCRIPT FILES -->
 <script src="./calculator.js"></script>
 <script type="module" src="./app.js"></script>
-
+<script src="./xlsx.full.min.js"></script>
+<script type="module" src="./reports.js"></script>
 </body>
 </html>

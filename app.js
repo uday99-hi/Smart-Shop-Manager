@@ -6,6 +6,8 @@ import {
 } from "./firebase.js";
 import "./stock.js";
 import { loadCatalogue, clearCatalogueSession } from "./catalogue.js";
+import { loadDashboard } from "./dashboard.js";
+import { checkBackendAuth } from "./backend-api.js";
 
 // DATE AND TIME
 function updateDateTime() {
@@ -43,6 +45,7 @@ const pages = {
     dashboard: document.getElementById("dashboard-page"),
     motorPump: document.getElementById("motor-pump-page"),
     salesHistory: document.getElementById("sales-history-page"),
+    reports: document.getElementById("reports-page"),
     calculator: document.getElementById("calculator-page")
 };
 
@@ -51,6 +54,7 @@ const navLinks = {
     dashboard: document.getElementById("dashboard-nav"),
     motorPump: document.getElementById("motor-pump-nav"),
     salesHistory: document.getElementById("sales-history-nav"),
+    reports: document.getElementById("reports-nav"),
     calculator: document.getElementById("calculator-nav")
 };
 
@@ -88,7 +92,13 @@ function openCatalogue() {
 }
 
 function openDashboard() {
+
     showPage("dashboard");
+
+    loadDashboard();
+
+    window.loadRecentSales();
+
 }
 
 function openMotorPump() {
@@ -99,6 +109,10 @@ function openMotorPump() {
 function openSalesHistory() {
     showPage("salesHistory");
     window.loadSalesHistory();
+}
+
+function openReports() {
+    showPage("reports");
 }
 
 function openCalculators() {
@@ -127,6 +141,15 @@ navLinks.motorPump.addEventListener("click", function(event) {
 navLinks.salesHistory.addEventListener("click", function(event) {
     event.preventDefault();
     openSalesHistory();
+});
+
+
+navLinks.reports.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    openReports();
+
 });
 
 navLinks.calculator.addEventListener("click", function(event) {
@@ -214,6 +237,25 @@ checkLogin(function(user) {
         loginScreen.style.display = "none";
         appContainer.style.display = "flex";
         console.log("Owner signed in:", user.email);
+        checkBackendAuth()
+
+    .then(result => {
+
+        console.log(
+            "Backend owner authentication:",
+            result.authorized
+        );
+
+    })
+
+    .catch(error => {
+
+        console.warn(
+            "Backend connection:",
+            error.message
+        );
+
+    });
         openCatalogue();
         window.loadStock();
         window.loadRecentSales();
